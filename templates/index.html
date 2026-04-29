@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Panel</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar panel-line">
+      <div class="brand"><span class="mark">▹</span> win:panel</div>
+      <div class="status">[ <span id="mode">LIVE</span> ]</div>
+      <div class="top-spacer"></div>
+      <div class="top-item">◷ <span id="clock">--:--:--</span></div>
+      <div class="top-item">▣ <span id="batteryTop">--</span></div>
+      <div class="top-item">↥ <span id="netTop">-- / --</span></div>
+      <div class="top-item connected">● Connected</div>
+    </header>
+
+    <section class="board">
+      <section class="panel system-panel">
+        <div class="panel-title"><span>SYSTEM</span><span id="updated">waiting</span></div>
+        <div class="system-grid">
+          <div class="metrics">
+            <div class="metric"><span>CPU</span><b id="cpuPercent">--%</b><canvas id="cpuSpark"></canvas><em id="cpuExtra">-- cores</em></div>
+            <div class="metric"><span>MEM</span><b id="memPercent">--%</b><canvas id="memSpark"></canvas><em id="memExtra">--/-- GB</em></div>
+            <div class="metric"><span>DISK</span><b id="diskPercent">--%</b><canvas id="diskSpark"></canvas><em id="diskExtra">C:\\</em></div>
+            <div class="metric"><span>DOWN</span><b id="downSpeed">--</b><canvas id="downSpark"></canvas><em>MB/s</em></div>
+            <div class="metric"><span>UP</span><b id="upSpeed">--</b><canvas id="upSpark"></canvas><em>MB/s</em></div>
+          </div>
+          <div class="battery-card">
+            <h2>BATTERY</h2>
+            <div id="batteryPercent" class="battery-number">--%</div>
+            <div class="bar"><i id="batteryBar"></i></div>
+            <p>Power: <b id="batteryPower">--</b></p>
+            <p>ETA: <b id="batteryEta">--</b></p>
+            <p>Status: <b id="batteryStatus">--</b></p>
+            <p>Uptime: <b id="uptime">--</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel tasks-panel">
+        <div class="panel-title"><span>ONGOING · 3</span><span>REAL DATA</span></div>
+        <div class="task pink">CPU load tracking</div>
+        <div class="task cyan">Memory and disk monitoring</div>
+        <div class="task green">Network throughput sampling</div>
+      </section>
+
+      <section class="panel display-panel">
+        <div class="panel-title"><span>DISPLAY</span><span>WINDOWS</span></div>
+        <div class="row"><span>Resolution</span><b id="resolution">--</b></div>
+        <div class="row"><span>Refresh rate</span><b id="refreshRate">--</b></div>
+        <div class="row"><span>Hostname</span><b id="hostname">--</b></div>
+        <div class="row"><span>Boot time</span><b id="bootTime">--</b></div>
+      </section>
+
+      <section class="panel network-panel">
+        <div class="panel-title"><span>NETWORK</span><span id="wifiName">--</span></div>
+        <div class="net-big"><span id="ipAddress">--</span></div>
+        <div class="split"><span>Downloaded</span><b id="recvTotal">-- GB</b></div>
+        <div class="split"><span>Uploaded</span><b id="sentTotal">-- GB</b></div>
+        <canvas id="networkChart" class="wide-chart"></canvas>
+      </section>
+
+      <section class="panel sensors-panel">
+        <div class="panel-title"><span>SENSORS</span><span>AVAILABLE</span></div>
+        <div class="row"><span>Temperatures</span><b id="temps">--</b></div>
+        <div class="row"><span>Fans</span><b id="fans">--</b></div>
+        <div class="row"><span>CPU frequency</span><b id="cpuFreq">--</b></div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-title"><span>SYSTEM LOAD</span><span>60s</span></div>
+        <div class="history-grid">
+          <div><p>CPU History</p><canvas id="cpuHistory"></canvas></div>
+          <div><p>Memory History</p><canvas id="memHistory"></canvas></div>
+          <div><p>Disk History</p><canvas id="diskHistory"></canvas></div>
+        </div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="panel-title"><span>ARCHIVED · 8</span><span>Sort by time</span></div>
+        <div id="eventLog" class="event-log"></div>
+      </section>
+    </section>
+
+    <footer class="command panel-line">
+      <span class="prompt">win:panel ~ $</span>
+      <span id="commandText">streaming real Windows metrics</span>
+      <span class="caret"></span>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
